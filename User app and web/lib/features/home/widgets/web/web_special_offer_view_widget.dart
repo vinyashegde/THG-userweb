@@ -70,9 +70,10 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
             child: Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
-              child: Column(children: [
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                child: Column(children: [
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
@@ -106,6 +107,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
               ]),
             ),
           ),
+        ),
 
         if(showBackButton)
           Positioned(

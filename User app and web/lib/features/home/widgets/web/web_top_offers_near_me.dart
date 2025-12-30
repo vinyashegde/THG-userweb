@@ -79,7 +79,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
 
       return (storeList != null && storeList.isEmpty) ? const SizedBox() : Stack(children: [
         Container(
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+          color: Theme.of(context).primaryColor.withOpacity(0.1),
           padding: widget.isShop ? const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge) : EdgeInsets.zero,
           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: Column(children: [

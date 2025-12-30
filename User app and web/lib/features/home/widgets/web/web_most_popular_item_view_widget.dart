@@ -74,10 +74,9 @@ class _WebMostPopularItemViewWidgetState extends State<WebMostPopularItemViewWid
           margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           ),
-          child: Column(children: [
 
+          child: Column(children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
               child: TitleWidget(

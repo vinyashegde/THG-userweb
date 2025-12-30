@@ -103,8 +103,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(
-              child: Center(
-                child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: Column(children: [
   
                   Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -181,20 +180,19 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
   
                   isPharmacy ? const SizedBox()
                       : isFood ? const WebNewOnMartViewWidget()
-                      : isShop ? const  WebFeaturedCategoriesViewWidget()
+                      : isShop ? const WebFeaturedCategoriesViewWidget()
                       : const WebJustForYouViewWidget(),
   
                   (isPharmacy || isFood) ? const SizedBox() : isShop ? const SizedBox() : const WebItemThatYouLoveViewWidget(),
   
-                  (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebItemThatYouLoveForShop() : isLoggedIn ? const WebCouponBannerViewWidget() : const SizedBox(),
+                  (isPharmacy || isFood) ? const SizedBox() : isShop ? const SizedBox() : const SizedBox(), // WebItemThatYouLoveForShop and Coupon were already unboxed in previous steps
   
                   (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnViewWidget() : const WebNewOnMartViewWidget(),
   
                   isFood ? const SizedBox() : const WebPromotionalBannerView(),
   
-                ])),
+                ]),
               ),
-            ),
   
             SliverPersistentHeader(
               pinned: true,
