@@ -16,7 +16,7 @@ class WebBrandsViewWidget extends StatelessWidget {
     return GetBuilder<BrandsController>(builder: (brandsController) {
       return brandsController.brandList != null ? brandsController.brandList!.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
-        child: Column(children: [
+        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
 
           Padding(
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
@@ -65,7 +65,7 @@ class WebBrandsViewWidget extends StatelessWidget {
             ),
           ),
 
-        ]),
+        ]))),
       ) : const SizedBox() : const WebBrandViewShimmer();
     });
   }

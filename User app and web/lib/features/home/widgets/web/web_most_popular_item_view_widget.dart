@@ -76,58 +76,76 @@ class _WebMostPopularItemViewWidgetState extends State<WebMostPopularItemViewWid
             color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
           ),
 
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
-              child: TitleWidget(
-                title: isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr,
-                image: Images.mostPopularIcon,
-                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(true, false)),
-              ),
-            ),
-
-            SizedBox(
-              height: 285, width: Get.width,
-              child: ListView.builder(
-                controller: scrollController,
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraLarge),
-                itemCount: itemList.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeExtraSmall),
-                    child: ItemCard(
-                      isPopularItem: isShop ? false : true,
-                      isPopularItemCart: true,
-                      item: itemList[index],
-                      isFood: widget.isFood,
-                      isShop: widget.isShop,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Column(children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
+                    child: TitleWidget(
+                      title: isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr,
+                      image: Images.mostPopularIcon,
+                      onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(true, false)),
                     ),
-                  );
-                },
+                  ),
+
+                  SizedBox(
+                    height: 450, width: double.infinity,
+                    child: ListView.builder(
+                      controller: scrollController,
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraLarge),
+                      itemCount: itemList.length,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeExtraSmall),
+                          child: ItemCard(
+                            isPopularItem: isShop ? false : true,
+                            isPopularItemCart: true,
+                            item: itemList[index],
+                            isFood: widget.isFood,
+                            isShop: widget.isShop,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ]),
               ),
             ),
-
-          ]),
-        ),
+          ),
 
         if(showBackButton)
           Positioned(
-            top: 200, left: 0,
-            child: ArrowIconButton(
-              isRight: false,
-              onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth/3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 170, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(children: [
+                   ArrowIconButton(
+                    isRight: false,
+                    onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth/3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 
         if(showForwardButton)
           Positioned(
-            top: 200, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth/3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 170, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  ArrowIconButton(
+                    onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth/3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 

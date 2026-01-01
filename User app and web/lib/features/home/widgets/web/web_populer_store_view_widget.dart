@@ -65,7 +65,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
           isFirstTime = false;
         }
 
-          return Column(children: [
+          return Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
             Padding(
               padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
               child: TitleWidget(
@@ -77,7 +77,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
             Stack(children: [
 
               SizedBox(
-                height: 210, width: Get.width,
+                height: 340, width: double.infinity,
                 child: storeList != null ? ListView.builder(
                   controller: scrollController,
                   scrollDirection: Axis.horizontal,
@@ -119,7 +119,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
 
             ]),
 
-          ]);
+          ])));
         }
       ),
     );
@@ -143,7 +143,7 @@ class PopularStoreShimmer extends StatelessWidget {
             duration: const Duration(seconds: 2),
             enabled: true,
             child: Container(
-              width: ResponsiveHelper.isDesktop(context) ? 315 : 260,
+              width: ResponsiveHelper.isDesktop(context) ? 360 : 260,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -153,7 +153,7 @@ class PopularStoreShimmer extends StatelessWidget {
                 child: Stack(
                   children: [
                     Container(
-                      width: double.infinity, height: 170,
+                      width: double.infinity, height: 220,
                       decoration: BoxDecoration(
                         color: Colors.grey[300],
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

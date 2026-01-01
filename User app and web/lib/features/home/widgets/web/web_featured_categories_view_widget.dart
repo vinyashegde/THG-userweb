@@ -84,7 +84,7 @@ class _WebFeaturedCategoriesViewWidgetState extends State<WebFeaturedCategoriesV
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
               ),
-              child: Column(children: [
+              child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
                   child: Column(children: [
@@ -129,7 +129,7 @@ class _WebFeaturedCategoriesViewWidgetState extends State<WebFeaturedCategoriesV
                 Stack(
                   children: [
                     SizedBox(
-                      height: 285, width: Get.width,
+                      height: 285, width: double.infinity,
                       child: ListView.builder(
                         controller: scrollController,
                         itemCount: products.length,
@@ -171,7 +171,7 @@ class _WebFeaturedCategoriesViewWidgetState extends State<WebFeaturedCategoriesV
                   ],
                 ),
 
-              ]),
+              ]))),
             ),
           ) : const SizedBox() : const WebFeaturedCategoriesShimmerView();
         }

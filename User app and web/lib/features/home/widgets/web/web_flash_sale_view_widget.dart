@@ -38,14 +38,14 @@ class _WebFlashSaleViewWidgetState extends State<WebFlashSaleViewWidget> {
       }
 
       return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ? Container(
-        width: Get.width,
+        width: double.infinity,
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.3), width: 2),
         ),
-        child: Column(children: [
+        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
 
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -117,7 +117,7 @@ class _WebFlashSaleViewWidgetState extends State<WebFlashSaleViewWidget> {
             Text('$remaining ${'item'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
           ]),
           const SizedBox(height: Dimensions.paddingSizeDefault),
-        ]),
+        ]))),
       ) : const SizedBox() : const WebRecommendedStoreShimmerView();
     });
   }

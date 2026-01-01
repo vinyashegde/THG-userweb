@@ -105,31 +105,21 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
             SliverToBoxAdapter(
                 child: Column(children: [
   
-                  Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-                    
-                    Expanded(
-                      flex: 2,
-                      child: GetBuilder<BannerController>(builder: (bannerController) {
-                        return bannerController.bannerImageList == null ?  const WebNewBannerViewWidget(isFeatured: false)
-                            : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerViewWidget(isFeatured: false);
-                      }),
-                    ),
-                    
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-  
+                  GetBuilder<BannerController>(builder: (bannerController) {
+                    return bannerController.bannerImageList == null ?  const WebNewBannerViewWidget(isFeatured: false)
+                        : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerViewWidget(isFeatured: false);
+                  }),
+
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                  Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
                     GetBuilder<StoreController>(builder: (storeController) {
                       return GetBuilder<FlashSaleController>(builder: (flashController) {
                         bool isFlashSaleActive = (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty);
-                        return Expanded(
-                          flex: 1,
-                          child: isFlashSaleActive ? const WebFlashSaleViewWidget() : const WebPromoVideoView(),
-                        );
+                        return isFlashSaleActive ? const WebFlashSaleViewWidget() : const SizedBox();
                       });
                     }),
-                    
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-                  ]),
+                  ]))),
   
                   const SizedBox(height: Dimensions.paddingSizeLarge),
   

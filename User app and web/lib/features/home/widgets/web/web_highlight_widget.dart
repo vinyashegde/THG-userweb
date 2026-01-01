@@ -24,13 +24,13 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
     return GetBuilder<AdvertisementController>(builder: (advertisementController) {
       return advertisementController.advertisementList != null && advertisementController.advertisementList!.isNotEmpty ? Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
-        child: Stack(
+        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(
           children: [
 
             SizedBox(
               height: 400,
               child: CustomAssetImageWidget(
-                Get.isDarkMode ? Images.highlightDarkBg : Images.highlightBg, width: context.width,
+                Get.isDarkMode ? Images.highlightDarkBg : Images.highlightBg, width: double.infinity,
                 fit: BoxFit.cover, height: 280,
               ),
             ),
@@ -96,7 +96,7 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
 
             ]),
           ],
-        ),
+        ))),
       ) : advertisementController.advertisementList == null ? const AdvertisementShimmer() : const SizedBox();
     });
   }

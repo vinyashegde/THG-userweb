@@ -21,7 +21,7 @@ class WebRecommendedStoreView extends StatelessWidget {
     return GetBuilder<StoreController>(builder: (storeController) {
       return storeController.recommendedStoreList != null ? Container(
         margin: EdgeInsets.zero,
-        width: Get.width, height: 480,
+        width: double.infinity, height: 480,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
@@ -35,7 +35,7 @@ class WebRecommendedStoreView extends StatelessWidget {
           ],
           border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.2), width: 1),
         ),
-        child: Column(children: [
+        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
           Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -88,7 +88,7 @@ class WebRecommendedStoreView extends StatelessWidget {
               child: Text(isFood ? 'currently_no_recommended_restaurant_available'.tr : 'currently_no_recommended_store_available'.tr),
             )),
           ),
-        ]),
+        ]))),
       ) : const WebRecommendedStoreShimmerView();
     });
   }

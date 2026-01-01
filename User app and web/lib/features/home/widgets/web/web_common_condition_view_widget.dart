@@ -69,7 +69,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
             color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
-        child: Column(children: [
+        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
           Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge, horizontal: Dimensions.paddingSizeDefault),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -105,7 +105,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
 
           Stack(children: [
               SizedBox(
-                height: 280, width: Get.width,
+                height: 280, width: double.infinity,
                 child: itemController.conditionWiseProduct != null ? itemController.conditionWiseProduct!.isNotEmpty ? ListView.builder(
                   controller: scrollController,
                   scrollDirection: Axis.horizontal,
@@ -145,7 +145,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
 
             ]),
 
-        ]),
+        ]))),
       ) : const SizedBox();
     });
   }

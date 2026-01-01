@@ -36,9 +36,10 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
     return Column(
       children: [
 
+        // Top Bar
         Container(
-          height: 40, width: double.infinity,
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
+          height: 45, width: double.infinity,
+          color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
           child: Center(
             child: SizedBox(
               width: Dimensions.webMaxWidth,
@@ -52,14 +53,10 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                       child: GetBuilder<LocationController>(builder: (locationController) {
                         return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            AuthHelper.isLoggedIn() ? Icon(
+                            AuthHelper.isLoggedIn() ? explicitIcon(
                               AddressHelper.getUserAddressFromSharedPref()!.addressType == 'home' ? Icons.home_filled
-                                  : AddressHelper.getUserAddressFromSharedPref()!.addressType == 'office' ? Icons.work : Icons.location_on,
-                              size: 16, color: Theme.of(context).primaryColor,
-                            ) : Icon(
-                              Icons.location_on,
-                              size: 16, color: Theme.of(context).primaryColor,
-                            ),
+                                  : AddressHelper.getUserAddressFromSharedPref()!.addressType == 'office' ? Icons.work : Icons.location_on, context,
+                            ) : explicitIcon(Icons.location_on, context),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                             Text(
@@ -79,7 +76,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const Icon(Icons.keyboard_arrow_down),
+                            const Icon(Icons.keyboard_arrow_down, size: 16),
                           ],
                         );
                       }),
@@ -204,11 +201,11 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                         onTap: () => themeController.toggleTheme(),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
+                            color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
-                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+                            border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.2), width: 1),
                           ),
-                          padding: const EdgeInsets.all(3),
+                          padding: const EdgeInsets.all(6),
                           child: Icon(themeController.darkTheme ? CupertinoIcons.moon_stars_fill : CupertinoIcons.sun_min_fill, size: 18, color: Theme.of(context).primaryColor),
                         ),
                       );
@@ -222,18 +219,20 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
           ),
         ),
 
+        // Main Bar
         Container(
           width: double.infinity,
+          height: 90, // Increased height
           color: Theme.of(context).cardColor,
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Row(children: [
 
             InkWell(
               onTap: () => Get.toNamed(RouteHelper.getInitialRoute()),
-              child: Image.asset(Images.logo, width: 100, height: 50),
+              child: Image.asset(Images.logo, width: 120, height: 60), // Bigger logo
             ),
 
-            const SizedBox(width: 20),
+            const SizedBox(width: 40),
 
 
             Row(
@@ -250,7 +249,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                     showCustomSnackBar('please_select_address_first'.tr,);
                   }
                 }),
-                const SizedBox(width: 20),
+                const SizedBox(width: 30),
 
                 WebHoverMenu(
                   title: 'categories'.tr,
@@ -273,7 +272,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                     );
                   }).toList() ?? [],
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 30),
 
                 WebHoverMenu(
                   title: 'stores'.tr,
@@ -294,7 +293,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                     );
                   }).toList() ?? [],
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 30),
               ]
             ),
             const Expanded(child: SizedBox()),
@@ -306,25 +305,25 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                 showCustomSnackBar('please_select_address_first'.tr,);
               }
             }),
-            const SizedBox(width: 20),
+            const SizedBox(width: 25),
 
-            MenuIconButton(icon: CupertinoIcons.bell_fill, onTap: () {
+            MenuIconButton(icon: CupertinoIcons.bell, onTap: () {
               if(AddressHelper.getUserAddressFromSharedPref() != null) {
                 Get.toNamed(RouteHelper.getNotificationRoute());
               } else {
                 showCustomSnackBar('please_select_address_first'.tr,);
               }
             }),
-            const SizedBox(width: 20),
+            const SizedBox(width: 25),
 
-            MenuIconButton(icon: Icons.shopping_cart, isCart: true, onTap: () {
+            MenuIconButton(icon: Icons.shopping_cart_outlined, isCart: true, onTap: () {
               if(AddressHelper.getUserAddressFromSharedPref() != null) {
                 Get.toNamed(RouteHelper.getCartRoute());
               } else {
                 showCustomSnackBar('please_select_address_first'.tr,);
               }
             }),
-            const SizedBox(width: 20),
+            const SizedBox(width: 25),
 
             GetBuilder<AuthController>(builder: (authController) {
               return InkWell(
@@ -336,19 +335,23 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                   }
                 },
                 child: Container(
-                  height: 40,
+                  height: 45,
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                   decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    borderRadius: BorderRadius.circular(50), // Pill shape
+                    boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.2), blurRadius: 5, offset: const Offset(0, 3))]
                   ),
                   child: Row(children: [
-                    Icon(authController.isLoggedIn() ? Icons.person_pin_rounded : Icons.lock_outline, size: 18, color: Get.find<ThemeController>().darkTheme ? Colors.white : Colors.black),
+                    Icon(authController.isLoggedIn() ? Icons.person_pin_rounded : Icons.lock_outline, size: 18, color: Colors.white),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
-                    Text(authController.isLoggedIn() ? 'profile'.tr : 'sign_in'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w100)),
+                    Text(authController.isLoggedIn() ? 'profile'.tr : 'sign_in'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.white)),
                   ]),
                 ),
               );
             }),
+
+            const SizedBox(width: 20),
 
             MenuIconButton(icon: Icons.menu, onTap: () {
               Scaffold.of(context).openEndDrawer();
@@ -361,7 +364,11 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size(Dimensions.webMaxWidth, 100);
+  Size get preferredSize => const Size(Dimensions.webMaxWidth, 135);
+
+  Widget explicitIcon(IconData icon, BuildContext context) {
+    return Icon(icon, size: 16, color: Theme.of(context).primaryColor);
+  }
 
 }
 
@@ -375,7 +382,7 @@ class MenuButton extends StatelessWidget {
     return TextHover(builder: (hovered) {
       return InkWell(
         onTap: onTap as void Function()?,
-        child: Text(title, style: robotoRegular.copyWith(color: hovered ? Theme.of(context).primaryColor : null)),
+        child: Text(title, style: robotoMedium.copyWith(color: hovered ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault)),
       );
     });
   }
@@ -396,12 +403,13 @@ class MenuIconButton extends StatelessWidget {
           return Stack(clipBehavior: Clip.none, children: [
             Icon(
               icon,
+              size: 26, // Increased icon size
               color: hovered ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color,
             ),
             (isCart && cartController.cartList.isNotEmpty) ? Positioned(
               top: -5, right: -5,
               child: Container(
-                height: 15, width: 15, alignment: Alignment.center,
+                height: 18, width: 18, alignment: Alignment.center,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
                 child: Text(
                   cartController.cartList.length.toString(),
@@ -415,6 +423,3 @@ class MenuIconButton extends StatelessWidget {
     });
   }
 }
-
-
-

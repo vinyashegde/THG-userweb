@@ -63,7 +63,7 @@ class _WebNewOnViewWidgetState extends State<WebNewOnViewWidget> {
         showForwardButton = true;
         isFirstTime = false;
       }
-      return storeList != null ? storeList.isNotEmpty ? Column(children: [
+      return storeList != null ? storeList.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: TitleWidget(
@@ -113,7 +113,7 @@ class _WebNewOnViewWidgetState extends State<WebNewOnViewWidget> {
 
         ]),
 
-      ]) : const SizedBox() : WebNewOnShimmerView(isFood: widget.isFood);
+      ]))) : const SizedBox() : WebNewOnShimmerView(isFood: widget.isFood);
 
     });
   }

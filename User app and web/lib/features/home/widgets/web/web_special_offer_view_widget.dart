@@ -71,7 +71,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
               decoration: BoxDecoration(
                 color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
               ),
-              child: Padding(
+              child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
                 child: Column(children: [
 
@@ -85,7 +85,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                 ),
 
                 SizedBox(
-                  height: 285, width: Get.width,
+                  height: 285, width: double.infinity,
                   child: ListView.builder(
                     controller: scrollController,
                     scrollDirection: Axis.horizontal,
@@ -105,26 +105,40 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                   ),
                 ),
               ]),
-            ),
+            ))),
           ),
         ),
 
         if(showBackButton)
           Positioned(
-            top: 200, left: 0,
-            child: ArrowIconButton(
-              isRight: false,
-              onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth/3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 200, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(children: [
+                  ArrowIconButton(
+                    isRight: false,
+                    onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth/3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 
         if(showForwardButton)
           Positioned(
-            top: 200, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth/3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 200, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  ArrowIconButton(
+                    onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth/3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 

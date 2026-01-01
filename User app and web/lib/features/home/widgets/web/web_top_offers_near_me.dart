@@ -82,7 +82,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
           color: Theme.of(context).primaryColor.withOpacity(0.1),
           padding: widget.isShop ? const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge) : EdgeInsets.zero,
           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          child: Column(children: [
+          child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
 
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeLarge),
@@ -93,7 +93,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
             ),
 
             SizedBox(
-              height: 160, width: Get.width,
+              height: 160, width: double.infinity,
               child: storeList != null ? ListView.builder(
                 controller: scrollController,
                 physics: const BouncingScrollPhysics(),
@@ -113,25 +113,39 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                 },
               ) : WebNewOnMartShimmer(storeController: storeController),
             ),
-          ]),
+          ]))),
         ),
 
         if(showBackButton)
           Positioned(
-            top: 130, left: 0,
-            child: ArrowIconButton(
-              isRight: false,
-              onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth / 3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 130, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(children: [
+                  ArrowIconButton(
+                    isRight: false,
+                    onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth / 3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 
         if(showForwardButton)
           Positioned(
-            top: 130, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth / 3),
-                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            top: 130, left: 0, right: 0,
+            child: Center(
+              child: SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  ArrowIconButton(
+                    onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth / 3),
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ]),
+              ),
             ),
           ),
 

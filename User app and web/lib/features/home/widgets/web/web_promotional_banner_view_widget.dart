@@ -14,8 +14,8 @@ class WebPromotionalBannerView extends StatelessWidget {
 
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
-        child: bannerController.promotionalBanner != null ? Container(
-          height: 235, width: context.width,
+        child: bannerController.promotionalBanner != null ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Container(
+          height: 235, width: double.infinity,
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
@@ -27,7 +27,7 @@ class WebPromotionalBannerView extends StatelessWidget {
               fit: BoxFit.cover, height: 235, width: double.infinity,
             ),
           ),
-        ) : const WebPromotionalBannerShimmerView(),
+        ))) : const WebPromotionalBannerShimmerView(),
       );
     });
   }

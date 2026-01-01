@@ -17,7 +17,7 @@ class PopularStoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: ResponsiveHelper.isDesktop(context) ? 315 : 260,
+      width: ResponsiveHelper.isDesktop(context) ? 360 : 260,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -39,7 +39,7 @@ class PopularStoreCard extends StatelessWidget {
                   CustomImage(
                     isHovered: hovered,
                     image: '${store.coverPhotoFullUrl}',
-                    fit: BoxFit.cover, width: double.infinity, height: 170,
+                    fit: BoxFit.cover, width: double.infinity, height: 220,
                   ),
 
                   Positioned(

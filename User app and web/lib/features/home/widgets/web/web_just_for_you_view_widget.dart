@@ -62,7 +62,7 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
         isFirstTime = false;
       }
 
-      return campaignController.itemCampaignList != null ? campaignController.itemCampaignList!.isNotEmpty ? Stack(children: [
+      return campaignController.itemCampaignList != null ? campaignController.itemCampaignList!.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -70,7 +70,7 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
           ),
 
           SizedBox(
-            height: 185, width: Get.width,
+            height: 185, width: double.infinity,
             child: ListView.builder(
               controller: scrollController,
               scrollDirection: Axis.horizontal,
@@ -134,7 +134,7 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
             ),
           ),
 
-      ]) : const SizedBox() : WebJustForYouShimmerView(campaignController: campaignController);
+      ]))) : const SizedBox() : WebJustForYouShimmerView(campaignController: campaignController);
     });
   }
 }

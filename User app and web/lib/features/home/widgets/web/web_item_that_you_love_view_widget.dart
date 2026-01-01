@@ -33,7 +33,7 @@ class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWid
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? recommendItems = itemController.recommendedItemList;
 
-      return recommendItems != null ? recommendItems.isNotEmpty ? Stack(children: [
+      return recommendItems != null ? recommendItems.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
           Column(children: [
 
             Padding(
@@ -190,7 +190,7 @@ class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWid
           ),
         ),
 
-      ]) : const SizedBox() : WebItemThatYouLoveShimmerView(itemController: itemController);
+      ]))) : const SizedBox() : WebItemThatYouLoveShimmerView(itemController: itemController);
     });
   }
 }
@@ -247,7 +247,7 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
         isFirstTime = false;
       }
 
-      return recommendItems != null ? recommendItems.isNotEmpty ? Stack(children: [
+      return recommendItems != null ? recommendItems.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
         Column(children: [
 
           Padding(
@@ -257,7 +257,7 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
 
           Container(
             color: Theme.of(context).cardColor,
-            height: 285, width: Get.width,
+            height: 285, width: double.infinity,
             child: ListView.builder(
               controller: scrollController,
               scrollDirection: Axis.horizontal,
@@ -391,7 +391,7 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
             ),
           ),
 
-      ]) : const SizedBox() : const WebItemThatYouLoveForShopShimmer();
+      ]))) : const SizedBox() : const WebItemThatYouLoveForShopShimmer();
     });
   }
 }

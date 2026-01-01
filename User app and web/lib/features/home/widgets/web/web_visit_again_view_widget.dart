@@ -74,7 +74,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
           ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          Stack(
+          Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(
             children: [
               Container(
                 height: 200, width: double.infinity,
@@ -113,7 +113,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
                   ),
                 ),
             ],
-          ),
+          ))),
         ],
       ) : const SizedBox() : WebVisitAgainShimmerView(storeController: storeController);
     });

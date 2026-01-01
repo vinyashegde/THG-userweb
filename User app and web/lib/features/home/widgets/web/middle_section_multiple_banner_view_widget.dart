@@ -14,7 +14,7 @@ class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CampaignController>(builder: (campaignController) {
 
-      return campaignController.basicCampaignList != null ? campaignController.basicCampaignList!.isNotEmpty ? Container(
+      return campaignController.basicCampaignList != null ? campaignController.basicCampaignList!.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Container(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtremeLarge, bottom: Dimensions.paddingSizeDefault),
         child: GridView.builder(
           itemCount: campaignController.basicCampaignList!.length,
@@ -53,7 +53,7 @@ class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
             );
           },
         ),
-      ) : const SizedBox() : const MiddleSectionMultipleBannerShimmer();
+      ))) : const SizedBox() : const MiddleSectionMultipleBannerShimmer();
     });
   }
 }

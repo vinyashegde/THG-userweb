@@ -79,7 +79,7 @@ class _WebBasicMedicineNearbyViewWidgetState extends State<WebBasicMedicineNearb
         isFirstTime = false;
       }
 
-      return products.isNotEmpty ? Column(children: [
+      return products.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -127,7 +127,7 @@ class _WebBasicMedicineNearbyViewWidgetState extends State<WebBasicMedicineNearb
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             ),
             child: SizedBox(
-              height: 280, width: Get.width,
+              height: 280, width: double.infinity,
               child: itemController.basicMedicineModel != null ?  ListView.builder(
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,
@@ -165,7 +165,7 @@ class _WebBasicMedicineNearbyViewWidgetState extends State<WebBasicMedicineNearb
 
         ]),
 
-      ]) : const SizedBox();
+      ]))) : const SizedBox();
     });
   }
 }

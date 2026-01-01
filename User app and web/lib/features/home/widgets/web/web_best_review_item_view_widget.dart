@@ -69,7 +69,7 @@ class _WebBestReviewItemViewWidgetState extends State<WebBestReviewItemViewWidge
         isFirstTime = false;
       }
 
-      return reviewItemList != null ? reviewItemList.isNotEmpty ? Stack(children: [
+      return reviewItemList != null ? reviewItemList.isNotEmpty ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
         Container(
           margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
           child: Column(children: [
@@ -83,7 +83,7 @@ class _WebBestReviewItemViewWidgetState extends State<WebBestReviewItemViewWidge
             ),
 
             SizedBox(
-              height: 285, width: Get.width,
+              height: 285, width: double.infinity,
               child: ListView.builder(
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,
@@ -129,7 +129,7 @@ class _WebBestReviewItemViewWidgetState extends State<WebBestReviewItemViewWidge
           ),
         ),
 
-      ]) : const WebBestReviewItemShimmer() : const SizedBox();
+      ]))) : const WebBestReviewItemShimmer() : const SizedBox();
     });
   }
 }

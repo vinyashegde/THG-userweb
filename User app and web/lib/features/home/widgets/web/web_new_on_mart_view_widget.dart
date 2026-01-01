@@ -75,7 +75,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
         isFirstTime = false;
       }
 
-      return (storeList != null && storeList.isEmpty) ? const SizedBox() : Stack(children: [
+      return (storeList != null && storeList.isEmpty) ? const SizedBox() : Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
           Column(children: [
 
             Padding(
@@ -87,7 +87,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
             ),
 
             SizedBox(
-              height: 160, width: Get.width,
+              height: 160, width: double.infinity,
               child: storeList != null ? ListView.builder(
                 controller: scrollController,
                 physics: const BouncingScrollPhysics(),
@@ -271,7 +271,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
             ),
           ),
 
-      ]);
+      ])));
     });
   }
 }

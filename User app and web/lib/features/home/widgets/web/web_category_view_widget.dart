@@ -64,11 +64,11 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
       isFirstTime = false;
     }
 
-    return isPharmacy ? PharmacyCategoryView(categoryController: widget.categoryController) : isFood ? FoodCategoryView(categoryController: widget.categoryController) : Stack(children: [
+    return Center(child: SizedBox(width: Dimensions.webMaxWidth, child: isPharmacy ? PharmacyCategoryView(categoryController: widget.categoryController) : isFood ? FoodCategoryView(categoryController: widget.categoryController) : Stack(children: [
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         SizedBox(
-          height: 190, width: Get.width,
+          height: 350, width: double.infinity,
           child: widget.categoryController.categoryList != null ? ListView.builder(
             controller: scrollController,
             physics: const BouncingScrollPhysics(),
@@ -90,7 +90,7 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         transform: Matrix4.identity()..scale(hovered ? 1.05 : 1.0),
-                        width: 140,
+                        width: 280,
                         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
@@ -127,7 +127,7 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
                                   child: CustomImage(
                                     isHovered: hovered,
                                     image: '${widget.categoryController.categoryList![index].imageFullUrl}',
-                                    height: 100, width: double.infinity, fit: BoxFit.cover,
+                                    height: 240, width: double.infinity, fit: BoxFit.cover,
                                   ),
                                 ),
                               ),
@@ -173,7 +173,7 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
           isRight: false,
         ),
       ),
-    ]);
+    ])));
   }
 }
 
@@ -235,7 +235,7 @@ class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             SizedBox(
-              height: 170, width: Get.width,
+              height: 170, width: double.infinity,
               child: widget.categoryController.categoryList != null ? ListView.builder(
                 controller: scrollController,
                 physics: const BouncingScrollPhysics(),
@@ -378,7 +378,7 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           SizedBox(
-            height: 205, width: Get.width,
+            height: 205, width: double.infinity,
             child: widget.categoryController.categoryList != null ? ListView.builder(
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
@@ -510,7 +510,7 @@ class WebCategoryShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 170,
+      height: 350,
       child: ListView.builder(
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
@@ -520,7 +520,7 @@ class WebCategoryShimmer extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
             child: Container(
-              width: 108,
+              width: 280,
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
               margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
               child: Shimmer(
@@ -530,7 +530,7 @@ class WebCategoryShimmer extends StatelessWidget {
 
                   Container(
                     decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
-                    height: 80, width: 70,
+                    height: 240, width: 280,
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
